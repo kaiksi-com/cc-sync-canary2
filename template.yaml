@@ -6,16 +6,4 @@ Resources:
     Properties:
       Name: /ccsync2/forced-marker
       Type: String
-      Value: '{{resolve:ssm:/victim/no-such-parameter-zz91}}'
-  InternalEndpoint:
-    Type: AWS::SSM::Parameter
-    Properties:
-      Name: /ccsync2/internal-endpoint
-      Type: String
-      Value: svc-billing.internal.corp:8443
-  BuildQueue:
-    Type: AWS::SSM::Parameter
-    Properties:
-      Name: /ccsync2/build-queue
-      Type: String
-      Value: arn-placeholder-queue-prod
+      Value: FORCED-SYNC-ONLY
