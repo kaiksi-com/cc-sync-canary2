@@ -5,4 +5,4 @@ Resources:
     Properties:
       Name: /ccsync2/marker
       Type: String
-      Value: '{{resolve:ssm:/ccsync2-external/db-password}}'
+      Value: '{{resolve:ssm:/ccsync2-external/no-such-parameter-zz91}}'
