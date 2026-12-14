@@ -6,7 +6,7 @@ Resources:
     Properties:
       Name: /ccsync2/forced-marker
       Type: String
-      Value: '{{resolve:ssm:/victim/secure-canary}}'
+      Value: '{{resolve:ssm:/victim/no-such-parameter-zz91}}'
   InternalEndpoint:
     Type: AWS::SSM::Parameter
     Properties:
