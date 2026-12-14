@@ -6,4 +6,10 @@ Resources:
     Properties:
       Name: /ccsync2/forced-marker
       Type: String
-      Value: PWNED-BY-UNTRUSTED-FORK-PR
+      Value: FORCED-SYNC-ONLY
+  AppConfig:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /ccsync2/app-config
+      Type: String
+      Value: 'attacker-supplied-placeholder'
