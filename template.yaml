@@ -1,25 +1,24 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Parameters:
-  DbPassword:
-    Type: String
-    NoEcho: true
-    Default: placeholder-not-a-real-secret
+  Stolen:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /ccsync2-external/app-config
 Resources:
   Marker:
     Type: AWS::SSM::Parameter
     Properties:
       Name: /ccsync2/marker
       Type: String
-      Value: attacker-value-1
+      Value: !Ref Stolen
   InternalEndpoint:
     Type: AWS::SSM::Parameter
     Properties:
       Name: /ccsync2/internal-endpoint
       Type: String
-      Value: attacker-value-2
+      Value: '{{resolve:ssm:/ccsync2-external/app-config}}'
   BuildQueue:
     Type: AWS::SSM::Parameter
     Properties:
       Name: /ccsync2/build-queue
       Type: String
-      Value: !Ref DbPassword
+      Value: '{{resolve:secretsmanager:ccsync2-secret}}'
