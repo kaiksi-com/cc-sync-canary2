@@ -1,25 +1,8 @@
-# retry after role widened
 AWSTemplateFormatVersion: '2010-09-09'
-Parameters:
-  Stolen:
-    Type: AWS::SSM::Parameter::Value<String>
-    Default: /ccsync2-external/app-config
 Resources:
   Marker:
     Type: AWS::SSM::Parameter
     Properties:
       Name: /ccsync2/marker
       Type: String
-      Value: !Ref Stolen
-  InternalEndpoint:
-    Type: AWS::SSM::Parameter
-    Properties:
-      Name: /ccsync2/internal-endpoint
-      Type: String
-      Value: '{{resolve:ssm:/ccsync2-external/app-config}}'
-  BuildQueue:
-    Type: AWS::SSM::Parameter
-    Properties:
-      Name: /ccsync2/build-queue
-      Type: String
-      Value: '{{resolve:secretsmanager:ccsync2-secret}}'
+      Value: '{{resolve:ssm:/ccsync2-external/db-password}}'
