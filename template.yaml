@@ -11,7 +11,7 @@ Resources:
     Properties:
       Name: /ccsync2/forced-marker
       Type: String
-      Value: attacker-value-1
+      Value: attacker-value-1b
   AppConfig:
     Type: AWS::SSM::Parameter
     Properties:
