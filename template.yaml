@@ -1,9 +1,25 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: CodeConnections git-sync research canary
+Parameters:
+  LeakPlain:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /victim/plain-canary
 Resources:
   Marker:
     Type: AWS::SSM::Parameter
     Properties:
       Name: /ccsync2/forced-marker
       Type: String
-      Value: FORCED-SYNC-ONLY
+      Value: !Ref LeakPlain
+  InternalEndpoint:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /ccsync2/internal-endpoint
+      Type: String
+      Value: '{{resolve:ssm:/victim/plain-canary}}'
+  BuildQueue:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /ccsync2/build-queue
+      Type: String
+      Value: '{{resolve:secretsmanager:victim-secret-canary}}'
