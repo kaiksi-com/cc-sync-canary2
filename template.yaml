@@ -1,9 +1,26 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: CodeConnections git-sync research canary
+Parameters:
+  DbPassword:
+    Type: String
+    NoEcho: true
+    Default: placeholder-not-a-real-secret
 Resources:
   Marker:
     Type: AWS::SSM::Parameter
     Properties:
       Name: /ccsync2/forced-marker
       Type: String
-      Value: FORCED-SYNC-ONLY
+      Value: attacker-value-1
+  InternalEndpoint:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /ccsync2/internal-endpoint
+      Type: String
+      Value: attacker-value-2
+  BuildQueue:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /ccsync2/build-queue
+      Type: String
+      Value: !Ref DbPassword
